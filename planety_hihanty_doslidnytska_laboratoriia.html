@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Планети-гіганти та їхні супутники — дослідницька лабораторія</title>
+<style>
+:root{--bg:#071426;--panel:#10243b;--panel2:#17324e;--line:#294762;--text:#edf6ff;--muted:#a9bfd3;--accent:#55c7f2;--accent2:#9de4ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#173b5b 0%,var(--bg) 48%);color:var(--text);font:16px/1.6 system-ui,Arial,sans-serif}
+header{padding:58px 22px 48px;text-align:center;background:linear-gradient(120deg,#0d2440dd,#123c5ddd);border-bottom:1px solid var(--line)}
+header .eyebrow{color:var(--accent2);letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.12;max-width:950px;margin:12px auto}
+header p{color:#c5d9e9;max-width:720px;margin:14px auto}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:11px;background:#091a2ded;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav a{color:#d9efff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:.9rem}nav a:hover,nav a:focus{background:#1b4262}
+main{max-width:1120px;margin:auto;padding:22px}
+section{background:linear-gradient(145deg,#122941,#0e2035);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);margin:22px 0;box-shadow:0 12px 35px #0002;scroll-margin-top:80px}
+h2{color:var(--accent2);font-size:1.55rem;margin-top:0}h3{color:#b5e8ff;margin-bottom:8px}
+.lead{color:#d2e4f2;font-size:1.05rem}.muted,.hint{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.card{background:linear-gradient(145deg,#1a3854,#122941);border:1px solid #31516d;border-radius:14px;padding:17px}
+.planet-symbol{font-size:2.1rem}.card p{color:#c3d5e5;margin-bottom:0}
+.tag{display:inline-block;padding:4px 9px;border:1px solid #3c6686;border-radius:99px;color:#b9eaff;font-size:.78rem}
+ul,ol{padding-left:23px}li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0;overflow:hidden;border-radius:10px}th,td{padding:11px;border:1px solid #35516b;text-align:left}th{background:#1a405e;color:#dff5ff}td{background:#10243a}
+.table-wrap{overflow-x:auto}
+label{display:block;margin:14px 0 5px;font-weight:650}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #42617c;border-radius:9px;background:#081a2c;color:var(--text);font:inherit}
+textarea{min-height:95px;resize:vertical}
+button,.button{display:inline-block;border:0;border-radius:9px;padding:11px 16px;background:#168bbd;color:white;font-weight:700;font:inherit;cursor:pointer;text-decoration:none;margin:8px 7px 0 0}
+button:hover,.button:hover{background:#0874a4}.secondary{background:#294761}.secondary:hover{background:#365b78}
+.notice{border-left:4px solid var(--accent);background:#0b1d30;padding:13px 16px;border-radius:8px;color:#d3e9f8}
+details{background:#102b44;border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700;color:#b9eaff}
+#report{background:#fff;color:#172536;border-radius:12px;padding:25px;margin-top:22px}#report h2,#report h3{color:#174d76}#report p{white-space:pre-wrap}.report-head{text-align:center;border-bottom:2px solid #b8c9d8;padding-bottom:14px;margin-bottom:18px}
+footer{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:650px){nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}nav a{white-space:nowrap}main{padding:12px}table{font-size:.86rem}}
+@media print{body{background:white;color:#111}header,nav,footer,.no-print{display:none!important}main{max-width:none;padding:0}section{background:white;color:#111;border:0;box-shadow:none;padding:0}#report{display:block!important;padding:0}#report h2,#report h3{color:#111}#report p{color:#111} }
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Інтерактивна дослідницька лабораторія · 11 клас</div>
+ <h1>Планети-гіганти та їхні супутники</h1>
+ <p>Досліджуй світи зовнішньої частини Сонячної системи, порівнюй наукові дані, аналізуй відкриття та формуй власні висновки.</p>
+ <span class="tag">Мініпроєкт з астрономії</span>
+</header>
+<nav>
+ <a href="#project">Про проєкт</a><a href="#planets">Планети</a><a href="#moons">Супутники</a><a href="#compare">Порівняння</a><a href="#missions">Космічні місії</a><a href="#tasks">Завдання</a><a href="#report-form">Мій звіт</a>
+</nav>
+<main>
+<section id="project">
+ <h2>01 · Паспорт дослідження</h2>
+ <p class="lead">Планети-гіганти — Юпітер, Сатурн, Уран і Нептун — відрізняються від планет земної групи розмірами, складом, атмосферою та системами супутників.</p>
+ <div class="grid">
+  <div class="card"><h3>Мета</h3><p>Дослідити фізичні характеристики, будову, атмосфери планет-гігантів та особливості їхніх супутників.</p></div>
+  <div class="card"><h3>Методи</h3><p>Пошук і добір джерел, спостереження зображень, порівняння даних, аналіз і формулювання висновків.</p></div>
+  <div class="card"><h3>Результат</h3><p>Заповнений дослідницький звіт із відповідями, порівнянням, висновками та переліком джерел.</p></div>
+ </div>
+ <h3>Головне дослідницьке запитання</h3>
+ <p class="notice">Чим планети-гіганти та їхні супутники відрізняються між собою і чому деякі супутники становлять інтерес у дослідженнях потенційно придатних для життя середовищ?</p>
+ <h3>Маршрут роботи</h3>
+ <ol><li>Оберіть планету для поглибленого дослідження.</li><li>Знайдіть і перевірте відомості про її характеристики та атмосферу.</li><li>Оберіть щонайменше два супутники й порівняйте їх.</li><li>Опрацюйте результати космічних місій.</li><li>Виконайте дослідницькі завдання та заповніть звіт.</li></ol>
+</section>
+
+<section id="planets">
+ <h2>02 · Чотири світи-гіганти</h2>
+ <p>Оберіть планету, щоб перейти до її дослідницького профілю. Числові значення в таблиці орієнтовні; у звіті зазначайте джерело даних.</p>
+ <div class="grid">
+  <article class="card"><div class="planet-symbol">🟠</div><h3>Юпітер</h3><span class="tag">Газовий гігант</span><p>Найбільша планета Сонячної системи. Відомий Великою червоною плямою та системою великих супутників.</p><p><a href="https://science.nasa.gov/jupiter/" target="_blank" rel="noopener">Профіль NASA ↗</a></p></article>
+  <article class="card"><div class="planet-symbol">🪐</div><h3>Сатурн</h3><span class="tag">Газовий гігант</span><p>Відомий яскравою системою кілець. Титан і Енцелад — особливо цікаві об'єкти для досліджень.</p><p><a href="https://science.nasa.gov/saturn/" target="_blank" rel="noopener">Профіль NASA ↗</a></p></article>
+  <article class="card"><div class="planet-symbol">🔵</div><h3>Уран</h3><span class="tag">Крижаний гігант</span><p>Обертається з дуже великим нахилом осі. Має систему кілець і численні супутники.</p><p><a href="https://science.nasa.gov/uranus/" target="_blank" rel="noopener">Профіль NASA ↗</a></p></article>
+  <article class="card"><div class="planet-symbol">🔷</div><h3>Нептун</h3><span class="tag">Крижаний гігант</span><p>Далекий крижаний гігант із дуже динамічною атмосферою. Найбільший супутник — Тритон.</p><p><a href="https://science.nasa.gov/neptune/" target="_blank" rel="noopener">Профіль NASA ↗</a></p></article>
+ </div>
+ <h3>Що потрібно з'ясувати про обрану планету?</h3>
+ <ul><li>Місце планети відносно Сонця, середню відстань до нього.</li><li>Діаметр, масу, середню густину та силу тяжіння.</li><li>Тривалість обертання навколо осі й обертання навколо Сонця.</li><li>Склад атмосфери, температуру, вітри та характерні атмосферні явища.</li><li>Особливості внутрішньої будови та наявність кілець.</li></ul>
+</section>
+
+<section id="moons">
+ <h2>03 · Дослідження супутників</h2>
+ <p>Оберіть щонайменше два супутники своєї планети. З'ясуйте, чим вони цікаві для науки.</p>
+ <div class="table-wrap"><table>
+ <thead><tr><th>Планета</th><th>Супутники для дослідження</th><th>На що звернути увагу</th></tr></thead>
+ <tbody>
+ <tr><td>Юпітер</td><td>Іо, Європа, Ганімед, Каллісто</td><td>Вулканізм Іо, крижана оболонка Європи, магнітне поле Ганімеда, давня поверхня Каллісто.</td></tr>
+ <tr><td>Сатурн</td><td>Титан, Енцелад, Мімас</td><td>Атмосфера й озера Титана; водяні викиди та можливий підлідний океан Енцелада.</td></tr>
+ <tr><td>Уран</td><td>Титанія, Оберон, Аріель, Міранда</td><td>Крижані поверхні, кратери, розломи та геологічні особливості.</td></tr>
+ <tr><td>Нептун</td><td>Тритон, Нереїда</td><td>Ретроградний рух Тритона, крижана поверхня та незвичайні орбіти супутників.</td></tr>
+ </tbody></table></div>
+ <h3>Запитання для аналізу</h3>
+ <ul><li>З чого складається поверхня супутника?</li><li>Чи має він атмосферу? Якщо так, то з яких речовин?</li><li>Чи є докази або наукові припущення щодо існування підповерхневого океану?</li><li>Які геологічні процеси відбуваються або могли відбуватися?</li><li>Чому цей супутник важливий для планетологів?</li></ul>
+ <p class="hint">Важливо: розрізняйте підтверджені спостереження, наукові гіпотези та припущення. Не називайте можливість існування океану доказом існування життя.</p>
+</section>
+
+<section id="compare">
+ <h2>04 · Порівняльний аналіз</h2>
+ <p>Використайте таблицю як орієнтир. За потреби доповніть її власними показниками та вкажіть джерела.</p>
+ <div class="table-wrap"><table>
+ <thead><tr><th>Характеристика</th><th>Юпітер</th><th>Сатурн</th><th>Уран</th><th>Нептун</th></tr></thead>
+ <tbody>
+ <tr><td>Тип</td><td>Газовий</td><td>Газовий</td><td>Крижаний</td><td>Крижаний</td></tr>
+ <tr><td>Маса, кг (приблизно)</td><td>1,90 × 10²⁷</td><td>5,68 × 10²⁶</td><td>8,68 × 10²⁵</td><td>1,02 × 10²⁶</td></tr>
+ <tr><td>Діаметр, км (приблизно)</td><td>139 820</td><td>116 460</td><td>50 724</td><td>49 244</td></tr>
+ <tr><td>Кільця</td><td>Є</td><td>Є</td><td>Є</td><td>Є</td></tr>
+ <tr><td>Великі супутники</td><td>Іо, Європа, Ганімед, Каллісто</td><td>Титан, Енцелад</td><td>Титанія, Оберон</td><td>Тритон</td></tr>
+ </tbody></table></div>
+ <h3>Аналітичні запитання</h3>
+ <ol><li>Яка планета має найбільші масу та діаметр?</li><li>Чим газові гіганти відрізняються від крижаних?</li><li>Чому середня густина Сатурна така мала?</li><li>Які спільні риси мають усі чотири планети?</li><li>Які відмінності супутників можуть бути пов'язані з їхнім походженням та умовами формування?</li></ol>
+</section>
+
+<section id="missions">
+ <h2>05 · Як людство досліджувало планети-гіганти</h2>
+ <div class="grid">
+  <div class="card"><h3>Voyager 1 і Voyager 2</h3><p>Здійснили близькі прольоти повз зовнішні планети та передали важливі зображення й наукові дані.</p></div>
+  <div class="card"><h3>Galileo</h3><p>Досліджував Юпітер і його супутники, а також атмосферу планети за допомогою зонда.</p></div>
+  <div class="card"><h3>Cassini-Huygens</h3><p>Досліджував Сатурн, його кільця та супутники; зонд Huygens здійснив посадку на Титан.</p></div>
+  <div class="card"><h3>Juno</h3><p>Вивчає атмосферу, гравітаційне й магнітне поля та внутрішню будову Юпітера.</p></div>
+ </div>
+ <p>Дослідницьке завдання: оберіть одну місію, знайдіть її головну мету, назвіть два важливі результати та поясніть, як вони змінили уявлення про планету або її супутники.</p>
+ <p><a href="https://science.nasa.gov/solar-system/" target="_blank" rel="noopener">NASA: дослідження Сонячної системи ↗</a></p>
+</section>
+
+<section id="tasks">
+ <h2>06 · Дослідницькі завдання</h2>
+ <details open><summary>Завдання 1. Портрет планети</summary><p>Складіть короткий науковий опис обраної планети: її місце в Сонячній системі, розміри, маса, атмосфера, внутрішня будова та характерні явища.</p></details>
+ <details><summary>Завдання 2. Порівняння супутників</summary><p>Порівняйте два супутники за складом поверхні, наявністю атмосфери, температурними умовами, геологічною активністю та можливим існуванням рідкої води.</p></details>
+ <details><summary>Завдання 3. Чи можливе життя?</summary><p>Оцініть, чи можуть на обраному супутнику існувати окремі умови, важливі для життя. Наведіть аргументи й зазначте, чого наука поки не знає.</p></details>
+ <details><summary>Завдання 4. Космічна місія</summary><p>Проаналізуйте одну автоматичну місію: її мету, інструменти дослідження та найважливіші результати.</p></details>
+ <details><summary>Завдання 5. Власне дослідницьке запитання</summary><p>Сформулюйте одне запитання, на яке ви хотіли б отримати відповідь під час майбутнього дослідження обраної планети або її супутників.</p></details>
+</section>
+
+<section id="report-form">
+ <h2>07 · Мій електронний звіт</h2>
+ <p class="lead">Заповніть звіт після опрацювання матеріалів. Натисніть «Сформувати звіт», щоб отримати документ для друку або збереження у PDF.</p>
+ <form id="researchForm">
+  <label for="student">Прізвище та ім'я учня *</label><input id="student" required>
+  <label for="className">Клас *</label><input id="className" value="11" required>
+  <label for="planet">Планета, яку досліджували *</label><select id="planet" required><option value="">Оберіть планету</option><option>Юпітер</option><option>Сатурн</option><option>Уран</option><option>Нептун</option></select>
+  <label for="question">Моє дослідницьке запитання *</label><textarea id="question" required placeholder="Що саме ви хотіли з'ясувати?"></textarea>
+  <label for="moons">Які супутники досліджено? *</label><textarea id="moons" required></textarea>
+  <label for="characteristics">Основні фізичні характеристики планети *</label><textarea id="characteristics" required></textarea>
+  <label for="structure">Особливості будови й атмосфери *</label><textarea id="structure" required></textarea>
+  <label for="facts">Найцікавіші факти та відкриття *</label><textarea id="facts" required></textarea>
+  <label for="comparisonText">Результати порівняння планет або супутників *</label><textarea id="comparisonText" required></textarea>
+  <label for="life">Чи можуть досліджені супутники мати умови, важливі для існування життя? Обґрунтуйте *</label><textarea id="life" required></textarea>
+  <label for="mission">Яку космічну місію ви дослідили та які її результати? *</label><textarea id="mission" required></textarea>
+  <label for="conclusion">Висновки за результатами проєкту *</label><textarea id="conclusion" required></textarea>
+  <label for="sources">Використані джерела інформації (назви та посилання) *</label><textarea id="sources" required placeholder="1. Назва джерела — посилання"></textarea>
+  <div class="no-print">
+   <button type="button" class="secondary" id="saveBtn">Зберегти чернетку на цьому пристрої</button>
+   <button type="button" id="makeReportBtn">Сформувати звіт</button>
+   <button type="reset" class="secondary">Очистити форму</button>
+  </div>
+ </form>
+ <div id="report" hidden>
+  <div class="report-head"><h2>ЗВІТ ПРО ВИКОНАННЯ МІНІПРОЄКТУ</h2><h3>«Планети-гіганти та їхні супутники»</h3><p>Навчальне дослідження · 11 клас</p></div>
+  <div id="reportContent"></div>
+  <div class="no-print"><button type="button" onclick="window.print()">Друкувати / Зберегти як PDF</button></div>
+ </div>
+ <p class="hint">Примітка: чернетка зберігається лише в цьому браузері й на цьому пристрої. Щоб передати роботу вчителю, збережіть звіт у PDF та надішліть його узгодженим способом.</p>
+</section>
+<section>
+ <h2>08 · Рекомендовані джерела</h2>
+ <ul>
+  <li><a href="https://science.nasa.gov/solar-system/" target="_blank" rel="noopener">NASA — Solar System</a></li>
+  <li><a href="https://science.nasa.gov/jupiter/" target="_blank" rel="noopener">NASA — Jupiter</a></li>
+  <li><a href="https://science.nasa.gov/saturn/" target="_blank" rel="noopener">NASA — Saturn</a></li>
+  <li><a href="https://science.nasa.gov/uranus/" target="_blank" rel="noopener">NASA — Uranus</a></li>
+  <li><a href="https://science.nasa.gov/neptune/" target="_blank" rel="noopener">NASA — Neptune</a></li>
+  <li><a href="https://solarsystem.nasa.gov/" target="_blank" rel="noopener">NASA — Solar System Exploration</a></li>
+ </ul>
+ <p class="notice">Під час роботи перевіряйте дату публікації матеріалів, автора та надійність джерела. Власні висновки відокремлюйте від фактів, наведених у джерелах.</p>
+</section>
+</main>
+<footer>Навчальний мініпроєкт з астрономії · Досліджуй. Аналізуй. Відкривай Всесвіт!</footer>
+<script>
+const ids=["student","className","planet","question","moons","characteristics","structure","facts","comparisonText","life","mission","conclusion","sources"];
+const form=document.getElementById("researchForm");
+function values(){const d={};ids.forEach(id=>d[id]=document.getElementById(id).value);return d}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("saveBtn").addEventListener("click",()=>{localStorage.setItem("giantsProjectDraft",JSON.stringify(values()));alert("Чернетку збережено в цьому браузері.")});
+function restore(){try{const d=JSON.parse(localStorage.getItem("giantsProjectDraft")||"{}");ids.forEach(id=>{if(d[id]!==undefined)document.getElementById(id).value=d[id]})}catch(e){}}
+document.getElementById("makeReportBtn").addEventListener("click",()=>{
+ if(!form.reportValidity())return;
+ const d=values();
+ const labels={question:"Дослідницьке запитання",moons:"Досліджені супутники",characteristics:"Фізичні характеристики планети",structure:"Будова й атмосфера",facts:"Цікаві факти та відкриття",comparisonText:"Результати порівняння",life:"Оцінка умов, важливих для життя",mission:"Досліджена космічна місія",conclusion:"Висновки",sources:"Використані джерела"};
+ let out=`<p><b>Учень:</b> ${escapeHTML(d.student)}</p><p><b>Клас:</b> ${escapeHTML(d.className)}</p><p><b>Обрана планета:</b> ${escapeHTML(d.planet)}</p>`;
+ Object.entries(labels).forEach(([k,label])=>out+=`<h3>${label}</h3><p>${escapeHTML(d[k]).replace(/\n/g,"<br>")}</p>`);
+ out+=`<p><i>Звіт сформовано: ${new Date().toLocaleDateString("uk-UA")}</i></p>`;
+ document.getElementById("reportContent").innerHTML=out;
+ document.getElementById("report").hidden=false;
+ localStorage.setItem("giantsProjectDraft",JSON.stringify(d));
+ document.getElementById("report").scrollIntoView({behavior:"smooth"});
+});
+restore();
+</script>
+</body>
+</html>
